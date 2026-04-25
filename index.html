@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WowXəbər – Ən Son Xəbərlər</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #f5f4f0;
+  color: #1a1a2e;
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+:root {
+  --accent: #e8490f;
+  --accent2: #1a5fd4;
+  --dark: #1a1a2e;
+  --mid: #4a4a6a;
+  --light: #9090aa;
+  --bg: #f5f4f0;
+  --card: #ffffff;
+  --border: #e4e2db;
+  --shadow: 0 2px 20px rgba(0,0,0,0.07);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.14);
+  --radius: 14px;
+  --font-display: 'Playfair Display', Georgia, serif;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { cursor: pointer; font-family: 'Nunito', sans-serif; }
+
+/* ===== HEADER ===== */
+header {
+  background: #fff;
+  border-bottom: 1.5px solid var(--border);
+  position: sticky; top: 0; z-index: 50;
+  box-shadow: 0 1px 12px rgba(0,0,0,0.05);
+}
+.header-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 20px;
+  display: flex; align-items: center; gap: 24px;
+  height: 66px;
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: 26px; font-weight: 900;
+  color: var(--dark); flex-shrink: 0;
+  letter-spacing: -0.5px;
+}
+.logo span { color: var(--accent); }
+
+nav { display: flex; gap: 2px; flex: 1; }
+nav button {
+  background: none; border: none;
+  color: var(--mid);
+  font-size: 14px; font-weight: 600;
+  padding: 7px 13px; border-radius: 8px;
+  transition: all .18s; white-space: nowrap;
+}
+nav button:hover, nav button.active {
+  background: #fff4f0; color: var(--accent);
+}
+
+.search-box {
+  position: relative; flex-shrink: 0;
+}
+.search-box input {
+  border: 1.5px solid var(--border);
+  border-radius: 100px;
+  padding: 8px 38px 8px 16px;
+  font-size: 14px; font-family: 'Nunito', sans-serif;
+  background: var(--bg); color: var(--dark);
+  width: 200px; outline: none;
+  transition: border-color .18s, width .28s;
+}
+.search-box input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(232,73,15,.1);
+  width: 240px;
+}
+.search-box input::placeholder { color: var(--light); }
+.search-icon {
+  position: absolute; right: 12px; top: 50%;
+  transform: translateY(-50%);
+  background: none; border: none;
+  color: var(--light); padding: 0;
+  display: flex; align-items: center;
+  transition: color .15s;
+}
+.search-icon:hover { color: var(--accent); }
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; padding: 4px;
+}
+.hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--dark); border-radius: 2px; transition: .22s;
+}
+
+/* ===== TICKER ===== */
+.ticker {
+  background: var(--accent); color: #fff;
+  height: 36px; display: flex; align-items: center;
+  overflow: hidden;
+}
+.ticker-label {
+  background: rgba(0,0,0,.18);
+  padding: 0 14px; font-size: 11px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  height: 100%; display: flex; align-items: center;
+  flex-shrink: 0; white-space: nowrap;
+}
+.ticker-wrapper { overflow: hidden; flex: 1; }
+.ticker-track {
+  display: inline-flex; white-space: nowrap;
+  animation: ticker 30s linear infinite;
+}
+.ticker-item { padding: 0 36px; font-size: 13px; font-weight: 500; }
+.ticker-item::before { content: "•"; margin-right: 12px; opacity: .6; }
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ===== MAIN ===== */
+main { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+section { margin: 48px 0; }
+
+.sec-head {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 24px;
+}
+.sec-title {
+  font-family: var(--font-display);
+  font-size: 26px; font-weight: 700;
+  white-space: nowrap;
+}
+.sec-title span { color: var(--accent); }
+.sec-line { flex: 1; height: 1.5px; background: linear-gradient(to right, var(--border), transparent); }
+.sec-more {
+  background: none; border: none;
+  font-size: 13px; font-weight: 700;
+  color: var(--accent2); white-space: nowrap;
+  transition: opacity .15s;
+}
+.sec-more:hover { opacity: .7; }
+
+/* ===== HERO BANNER ===== */
+.hero-wrap {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 16px;
+}
+.hero-main {
+  border-radius: var(--radius); overflow: hidden;
+  cursor: pointer; position: relative; background: #111;
+}
+.hero-main img {
+  width: 100%; height: 420px; object-fit: cover;
+  opacity: .8; transition: transform .5s, opacity .3s;
+}
+.hero-main:hover img { transform: scale(1.03); opacity: .9; }
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(0deg, rgba(10,8,20,.9) 0%, rgba(10,8,20,.1) 60%, transparent 100%);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 28px;
+}
+.hero-badge {
+  display: inline-flex; align-items: center;
+  background: var(--accent); color: #fff;
+  font-size: 11px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; padding: 4px 12px;
+  border-radius: 100px; margin-bottom: 12px; width: fit-content;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: 26px; font-weight: 900; color: #fff;
+  line-height: 1.25; margin-bottom: 10px;
+}
+.hero-desc {
+  color: rgba(255,255,255,.72);
+  font-size: 14px; margin-bottom: 16px; line-height: 1.6;
+}
+.hero-meta {
+  display: flex; align-items: center; gap: 12px;
+  color: rgba(255,255,255,.5); font-size: 12.5px;
+}
+.hero-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: rgba(255,255,255,.4); }
+
+.hero-side { display: flex; flex-direction: column; gap: 14px; }
+.side-card {
+  background: var(--card); border-radius: var(--radius);
+  box-shadow: var(--shadow); display: flex;
+  cursor: pointer; overflow: hidden; flex: 1;
+  transition: box-shadow .22s, transform .22s;
+}
+.side-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+.side-card img { width: 110px; min-width: 110px; object-fit: cover; }
+.side-card-body { padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between; }
+.side-tag { font-size: 10.5px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; color: var(--accent2); margin-bottom: 5px; }
+.side-title { font-family: var(--font-display); font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--dark); margin-bottom: 6px; }
+.side-date { font-size: 11.5px; color: var(--light); }
+
+/* ===== CATEGORY TABS ===== */
+.cat-tabs {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.cat-tab {
+  padding: 9px 20px; border-radius: 100px;
+  border: 1.5px solid var(--border);
+  background: var(--card); color: var(--mid);
+  font-size: 13.5px; font-weight: 600;
+  transition: all .18s;
+}
+.cat-tab:hover { border-color: var(--accent); color: var(--accent); }
+.cat-tab.active {
+  background: var(--accent); border-color: var(--accent);
+  color: #fff;
+}
+
+/* ===== NEWS GRID ===== */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.news-card {
+  background: var(--card); border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden;
+  display: flex; flex-direction: column;
+  cursor: pointer; transition: box-shadow .22s, transform .22s;
+}
+.news-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+.news-card-img-wrap { position: relative; overflow: hidden; }
+.news-card img { width: 100%; height: 190px; object-fit: cover; transition: transform .4s; }
+.news-card:hover img { transform: scale(1.05); }
+.card-cat {
+  position: absolute; top: 12px; left: 12px;
+  background: var(--accent); color: #fff;
+  font-size: 10px; font-weight: 700; letter-spacing: .8px;
+  text-transform: uppercase; padding: 4px 10px; border-radius: 100px;
+}
+.card-cat.blue { background: var(--accent2); }
+.card-cat.green { background: #16a34a; }
+.card-cat.orange { background: #ea580c; }
+
+.news-card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+.card-title {
+  font-family: var(--font-display);
+  font-size: 17px; font-weight: 700; line-height: 1.3;
+  color: var(--dark); margin-bottom: 9px;
+}
+.card-desc {
+  font-size: 13.5px; color: var(--mid); line-height: 1.6;
+  flex: 1; margin-bottom: 16px;
+  display: -webkit-box; -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical; overflow: hidden;
+}
+.card-footer {
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 8px;
+}
+.card-date { font-size: 12px; color: var(--light); }
+.read-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 13px; font-weight: 700; color: var(--accent);
+  padding: 7px 14px; border: 1.5px solid var(--accent);
+  border-radius: 100px; background: none;
+  transition: all .18s; flex-shrink: 0;
+}
+.read-btn:hover { background: var(--accent); color: #fff; }
+
+/* ===== NO RESULTS ===== */
+.no-results {
+  text-align: center; padding: 60px 20px;
+  color: var(--light); grid-column: 1/-1;
+}
+.no-results h3 { font-family: var(--font-display); font-size: 22px; margin-bottom: 8px; color: var(--mid); }
+
+/* ===== MODAL ===== */
+.modal-bg {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(20,18,35,.6);
+  backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  opacity: 0; pointer-events: none;
+  transition: opacity .28s;
+}
+.modal-bg.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--card); border-radius: 18px;
+  max-width: 720px; width: 100%;
+  max-height: 90vh; overflow-y: auto;
+  box-shadow: 0 24px 80px rgba(0,0,0,.25);
+  transform: translateY(24px) scale(.97);
+  transition: transform .28s;
+  position: relative;
+}
+.modal-bg.open .modal { transform: translateY(0) scale(1); }
+.modal-img { width: 100%; height: 280px; object-fit: cover; border-radius: 18px 18px 0 0; }
+.modal-body { padding: 30px 32px 36px; }
+.modal-cat {
+  display: inline-flex; align-items: center;
+  background: #fff4f0; color: var(--accent);
+  font-size: 11px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; padding: 5px 13px;
+  border-radius: 100px; margin-bottom: 14px;
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 26px; font-weight: 900; line-height: 1.25;
+  color: var(--dark); margin-bottom: 12px;
+}
+.modal-meta {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 13px; color: var(--light); margin-bottom: 22px;
+  padding-bottom: 18px; border-bottom: 1.5px solid var(--border);
+}
+.modal-content { font-size: 15.5px; color: var(--mid); line-height: 1.8; }
+.modal-content p { margin-bottom: 16px; }
+.modal-close {
+  position: absolute; top: 14px; right: 14px;
+  width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(0,0,0,.35); border: none; color: #fff;
+  font-size: 18px; display: flex; align-items: center; justify-content: center;
+  transition: background .18s; z-index: 1;
+}
+.modal-close:hover { background: rgba(0,0,0,.55); }
+
+/* ===== MOBILE NAV ===== */
+.mob-nav-bg {
+  position: fixed; inset: 0; z-index: 300;
+  background: rgba(0,0,0,.45); backdrop-filter: blur(3px);
+  display: none;
+}
+.mob-nav-bg.open { display: block; }
+.mob-nav-panel {
+  position: fixed; left: 0; top: 0; bottom: 0;
+  width: 270px; background: var(--card);
+  padding: 24px; z-index: 301;
+  display: flex; flex-direction: column; gap: 6px;
+  animation: slideIn .25s ease;
+}
+@keyframes slideIn { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+.mob-close {
+  align-self: flex-end; background: var(--bg);
+  border: none; width: 34px; height: 34px;
+  border-radius: 50%; font-size: 18px; margin-bottom: 14px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--dark);
+}
+.mob-nav-panel button {
+  text-align: left; padding: 11px 14px;
+  border-radius: 10px; background: none; border: none;
+  color: var(--mid); font-size: 15px; font-weight: 600;
+  transition: all .15s;
+}
+.mob-nav-panel button:hover { background: #fff4f0; color: var(--accent); }
+
+/* ===== FOOTER ===== */
+footer { background: #12111e; margin-top: 80px; color: rgba(255,255,255,.65); }
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 48px 20px 32px;
+  display: grid;
+  grid-template-columns: 260px 1fr 1fr 1fr;
+  gap: 36px;
+}
+.footer-brand .logo { color: #fff; font-size: 24px; }
+.footer-brand p { font-size: 13px; margin: 14px 0 20px; color: rgba(255,255,255,.45); line-height: 1.7; }
+.socials { display: flex; gap: 9px; }
+.soc {
+  width: 36px; height: 36px; border-radius: 9px;
+  border: 1px solid rgba(255,255,255,.12);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,.5); font-size: 14px; font-weight: 700;
+  transition: all .18s; background: none; border-style: solid;
+  text-decoration: none;
+}
+.soc:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.footer-col h4 { font-family: var(--font-display); font-size: 15px; color: #fff; margin-bottom: 16px; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 9px; }
+.footer-col ul li a { font-size: 13.5px; color: rgba(255,255,255,.45); transition: color .15s; }
+.footer-col ul li a:hover { color: var(--accent); }
+.contact-row { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: rgba(255,255,255,.45); margin-bottom: 10px; }
+.contact-icon { width: 28px; height: 28px; border-radius: 7px; background: rgba(255,255,255,.07); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 13px; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding: 18px 20px; max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12.5px; color: rgba(255,255,255,.28);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1000px) {
+  .news-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-wrap { grid-template-columns: 1fr 280px; }
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 28px; }
+}
+@media (max-width: 740px) {
+  nav { display: none; }
+  .hamburger { display: flex; }
+  .search-box input { width: 150px; }
+  .search-box input:focus { width: 170px; }
+  .hero-wrap { grid-template-columns: 1fr; }
+  .hero-side { flex-direction: column; }
+  .hero-main img { height: 280px; }
+  .hero-title { font-size: 20px; }
+  .news-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 6px; text-align: center; }
+  .modal-title { font-size: 20px; }
+  .modal-body { padding: 22px 20px 28px; }
+}
+@media (max-width: 480px) {
+  .search-box { display: none; }
+  .logo { font-size: 22px; }
+  .hero-main img { height: 220px; }
+  .cat-tabs { gap: 7px; }
+  .cat-tab { padding: 7px 14px; font-size: 12.5px; }
+}
+
+/* ===== ANIMATIONS ===== */
+.fade-up {
+  opacity: 0; transform: translateY(22px);
+  transition: opacity .5s, transform .5s;
+}
+.fade-up.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav-bg" id="mobNavBg" onclick="closeMobNav()">
+  <div class="mob-nav-panel" onclick="event.stopPropagation()">
+    <button class="mob-close" onclick="closeMobNav()">✕</button>
+    <button onclick="filterCat('Hamısı');closeMobNav()">🏠 Ana Səhifə</button>
+    <button onclick="filterCat('Dünya');closeMobNav()">🌍 Dünya Xəbərləri</button>
+    <button onclick="filterCat('Qəribə');closeMobNav()">🎭 Qəribə Hadisələr</button>
+    <button onclick="filterCat('Faktlar');closeMobNav()">💡 Maraqlı Faktlar</button>
+    <button onclick="filterCat('Viral');closeMobNav()">🔥 Viral Xəbərlər</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modalBg" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    <img id="modalImg" src="" alt="">
+    <div class="modal-body">
+      <div class="modal-cat" id="modalCat"></div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <div class="modal-meta" id="modalMeta"></div>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <button class="hamburger" onclick="openMobNav()" aria-label="Menyu">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="#" class="logo" onclick="filterCat('Hamısı');return false;">Wow<span>Xəbər</span></a>
+    <nav id="mainNav">
+      <button onclick="filterCat('Hamısı')" class="active">Ana Səhifə</button>
+      <button onclick="filterCat('Dünya')">🌍 Dünya</button>
+      <button onclick="filterCat('Qəribə')">🎭 Qəribə</button>
+      <button onclick="filterCat('Faktlar')">💡 Faktlar</button>
+      <button onclick="filterCat('Viral')">🔥 Viral</button>
+    </nav>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Xəbər axtar..." oninput="doSearch(this.value)">
+      <button class="search-icon" onclick="doSearch(document.getElementById('searchInput').value)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-label">🔴 SON DƏQİQƏ</div>
+  <div class="ticker-wrapper">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main>
+
+  <!-- HERO -->
+  <section class="fade-up" id="heroSection">
+    <div class="sec-head">
+      <h2 class="sec-title">🔥 Trend <span>Xəbərlər</span></h2>
+      <div class="sec-line"></div>
+      <button class="sec-more" onclick="filterCat('Hamısı')">Hamısını gör →</button>
+    </div>
+    <div class="hero-wrap">
+      <div class="hero-main" id="heroMain" onclick="openArticle(0)">
+        <img id="heroImg" src="" alt="">
+        <div class="hero-overlay">
+          <div class="hero-badge" id="heroBadge"></div>
+          <h1 class="hero-title" id="heroTitle"></h1>
+          <p class="hero-desc" id="heroDesc"></p>
+          <div class="hero-meta" id="heroMeta"></div>
+        </div>
+      </div>
+      <div class="hero-side" id="heroSide"></div>
+    </div>
+  </section>
+
+  <!-- NEWS SECTION -->
+  <section class="fade-up" id="newsSection">
+    <div class="sec-head">
+      <h2 class="sec-title" id="newsSectionTitle">📰 Son <span>Xəbərlər</span></h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="cat-tabs" id="catTabs"></div>
+    <div class="news-grid" id="newsGrid"></div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">Wow<span style="color:var(--accent)">Xəbər</span></div>
+      <p>Azərbaycanın ən maraqlı dünya, viral və qəribə xəbərlərini bir yerdə toplayırıq. Hər gün yeni, heyranedici məzmun.</p>
+      <div class="socials">
+        <a class="soc" href="#" title="Facebook">f</a>
+        <a class="soc" href="#" title="Instagram">in</a>
+        <a class="soc" href="#" title="X">𝕏</a>
+        <a class="soc" href="#" title="YouTube">▶</a>
+        <a class="soc" href="#" title="TikTok">♪</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Kateqoriyalar</h4>
+      <ul>
+        <li><a href="#" onclick="filterCat('Dünya');return false;">🌍 Dünya Xəbərləri</a></li>
+        <li><a href="#" onclick="filterCat('Qəribə');return false;">🎭 Qəribə Hadisələr</a></li>
+        <li><a href="#" onclick="filterCat('Faktlar');return false;">💡 Maraqlı Faktlar</a></li>
+        <li><a href="#" onclick="filterCat('Viral');return false;">🔥 Viral Xəbərlər</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Sayt Haqda</h4>
+      <ul>
+        <li><a href="#">Haqqımızda</a></li>
+        <li><a href="#">Redaksiya</a></li>
+        <li><a href="#">Reklam</a></li>
+        <li><a href="#">Gizlilik Siyasəti</a></li>
+        <li><a href="#">İstifadə Şərtləri</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Əlaqə</h4>
+      <div class="contact-row"><div class="contact-icon">📧</div><span>redaksiya@wowxeber.az</span></div>
+      <div class="contact-row"><div class="contact-icon">📞</div><span>+994 12 555 00 00</span></div>
+      <div class="contact-row"><div class="contact-icon">📍</div><span>Bakı, Azərbaycan</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 WowXəbər. Bütün hüquqlar qorunur.</span>
+    <span>❤️ Bakıda hazırlandı</span>
+  </div>
+</footer>
+
+<script>
+// =====================================================
+// DATA
+// =====================================================
+const NEWS = [
+  {
+    id: 0,
+    cat: "Dünya",
+    catColor: "blue",
+    icon: "🌍",
+    title: "Okean Dibindən Sirli Bir Mədəniyyətin İzləri Aşkar Edildi",
+    desc: "Elm adamları okeanın 3.000 metr dərinliyindəki tapıntı ilə tarix kitablarını yenidən yazmağa məcbur ola bilərlər.",
+    date: "25 Aprel 2026",
+    views: "142K",
+    readTime: "8 dəq",
+    img: "https://images.unsplash.com/photo-1446776877081-d282a0f896e2?w=900&q=80",
+    content: [
+      "Beynəlxalq dəniz tədqiqatçıları qrupu Atlantik okeanının dərinliklərindən qayıdarkən gözlənilməz bir kəşf etdi: 3.200 metr dərinlikdə yerləşən bir ərazidə insan tərəfindən hazırlanmış kimi görünən quruluşlar aşkar edildi.",
+      "Portekallı tədqiqatçı Lena Ferreira 'Bu tapıntı ən azı 12.000 il əvvəlki dövrə aiddir' dedi. Qrupa görə quruluşlar heç bir tanınan mədəniyyətə aid olmayan simvollar daşıyır.",
+      "NASA və ESA da araşdırmaya qoşuldu. Üç ölkənin hökuməti bölgəni rəsmi olaraq qoruma altına aldı. Növbəti ekspedisiya oktyabr ayında planlaşdırılır.",
+      "Tarixi kəşf elm dünyasında böyük sarsıntı yaratdı. Bəzi alimlər bunu 'əsrin tapıntısı' kimi dəyərləndirərkən, digərləri daha ehtiyatlı yanaşmağı tövsiyə edir. Nümunələrin laboratoriya analizləri davam edir."
+    ]
+  },
+  {
+    id: 1,
+    cat: "Viral",
+    catColor: "orange",
+    icon: "🔥",
+    title: "Pitsa Çatdıranın Videosu 24 Saatda 50 Milyonu Keçdi",
+    desc: "İtaliyalı gənc pitsa kuryer müştərinin toyu üçün etdiyi sürpriz hərəkəti sosial mediada bomba kimi partladı.",
+    date: "24 Aprel 2026",
+    views: "50M",
+    readTime: "4 dəq",
+    img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800&q=80",
+    content: [
+      "Napoli'li 24 yaşlı pitsa kuryeri Marco Esposito cümə axşamı axşamı adi bir çatdırılmaya getdi. Ancaq o bilmirdi ki, gündəlik işi onu dünya şöhrətinə apara bilər.",
+      "Müştərinin evinin qapısını döyəndə Marco məzuniyyət keyfiyyətli bir opera parçası oxudu — müştərinin toy günü idi. Məşhur 'O Sole Mio'nu eşidən gəlin göz yaşı tökdü.",
+      "Qapıdakı CCTV kamerası bu anı çəkdi. Video TikTok-da paylaşıldı, 24 saat ərzində 50 milyonu keçdi. Marco indi İtaliya televiziyasına dəvət alıb.",
+      "Şirkəti onu 'Ayın İşçisi' seçdi və maaşını artırdı. Marco isə sadəcə 'Gülümsəmək üçün pul lazım deyil' dedi."
+    ]
+  },
+  {
+    id: 2,
+    cat: "Faktlar",
+    catColor: "",
+    icon: "💡",
+    title: "Günəş Sistemi Haqqında Sizi Heyrətə Salacaq 12 Fakt",
+    desc: "Pluton haqda bildiyiniz hər şey yanlış ola bilər. Elm adamları kainat haqqında biliklərimizi yenidən sorğulayır.",
+    date: "24 Aprel 2026",
+    views: "88K",
+    readTime: "6 dəq",
+    img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80",
+    content: [
+      "1. Günəş sistemimizdəki ən böyük dağ Olimp dağıdır — Marsda yerləşir və Everestdən 3 dəfə hündürdür (21.9 km).",
+      "2. Venera planetinin bir günü, onun bir ilindən uzundur. Bu o deməkdir ki, Venerada günəş batmazdan əvvəl il dəyişir.",
+      "3. Saturna su töksəniz, üzər — sıxlığı sudan az olan yeganə planetdir.",
+      "4. Pluton 2006-cı ildə planet statusunu itirdi, lakin 2024-cü ildə aparılan yeni araşdırma onun alt okeanına dair məlumatlar ortaya qoydu — bu onu yenidən 'fərqli' kateqoriyaya keçirə bilər.",
+      "5. Yupiterin Qanimed peyki Merkurdən daha böyükdür. Əgər Günəşin ətrafında fırlansaydı, tam hüquqlu planet sayılardı.",
+      "6. Qara dəliklər heç bir şeyi udmur — sadəcə çox güclü cazibə qüvvəsinə malikdir. Bu güc ona yaxınlaşan hər şeyi özünə çəkir."
+    ]
+  },
+  {
+    id: 3,
+    cat: "Qəribə",
+    catColor: "orange",
+    icon: "🎭",
+    title: "Kanadalı Kişi 3 İl Evindən Çıxmadan Virtual Dünyada Yaşadı",
+    desc: "37 yaşlı Mark Henson son üç ilini tamamilə virtual gerçəklik şlemi ilə keçirdi. Hər şeyi onlayn edir.",
+    date: "23 Aprel 2026",
+    views: "3.2M",
+    readTime: "5 dəq",
+    img: "https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=800&q=80",
+    content: [
+      "Vancouver'li proqramçı Mark Henson 2023-cü ilin yanvar ayında bir eksperimentə başladı: virtual gerçəklik şlemi taxaraq evindən çıxmadan yaşamaq.",
+      "Mark alış-verişini dron çatdırılması ilə, işini uzaqdan, sosiallaşmasını isə avatar vasitəsilə həll edir. O, VR-da dostları, həmkarları, hətta ilk görüşünü etdiyi qadın ilə tanışlıq qurdu.",
+      "Üç il sonra Mark evindən çıxdı — yalnız tibbi müayinə üçün. Fiziki sağlamlığı diqqətli müşahidə altındadır. Psixoloqlar onun vəziyyətini tədqiq edir.",
+      "Mark bu təcrübəni bir kitabda yazacağını bildirir. 'Fiziki dünya bir gün isteğe bağlı olacaq' deyir. Nəşriyyatlar artıq müqavilə üçün müraciət edib."
+    ]
+  },
+  {
+    id: 4,
+    cat: "Dünya",
+    catColor: "blue",
+    icon: "🌍",
+    title: "Norveç 2030-cu İlədək Tam Plastik Azad Ölkəyə Çevrilir",
+    desc: "Avropa ölkəsi plastik tullantıları sıfıra endirmək üçün inqilabi addımlar atır. Alternativ istehsal 400% artdı.",
+    date: "23 Aprel 2026",
+    views: "61K",
+    readTime: "5 dəq",
+    img: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&q=80",
+    content: [
+      "Norveç parlamenti 2030-cu ilədək tək istifadəlik plastikləri tamamilə qadağan edən qanun qəbul etdi. Bu, dünyada bənzəri olmayan bir addımdır.",
+      "Oslo hökuməti alternativ qablaşdırma istehsalçılarına 2 milyard kron subsidiya verdi. Nəticədə biogəlinən materialların istehsalı 400% artdı.",
+      "Norveçli istehlakçılar artıq supermarketlərdə bambuk, taxta və dəniz yosunundan hazırlanmış qablaşdırmalar tapır. Qiymətlər plastiklə eyni səviyyəyə gəldi.",
+      "BMT bu addımı 'çevre siyasətinin inqilabi nümunəsi' adlandırdı. 14 ölkə oxşar qanunvericiliyi hazırlayır."
+    ]
+  },
+  {
+    id: 5,
+    cat: "Faktlar",
+    catColor: "",
+    icon: "💡",
+    title: "Beyin Haqqında Elm Adamlarını Heyran Edən 8 Yeni Kəşf",
+    desc: "Son araşdırmalar beyinin gündə 70.000 fikir üretdiyini göstərdi. Beyinimiz hər gecə özünü təmizləyir.",
+    date: "22 Aprel 2026",
+    views: "77K",
+    readTime: "7 dəq",
+    img: "https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=800&q=80",
+    content: [
+      "1. Beyinimiz gündə ortalama 70.000 fikir üretir. Bunların 80%-i mənfi, 95%-i isə dünən düşündüyümüzün eynisidir.",
+      "2. Yuxu zamanı beyin özünəməxsus 'təmizlik sistemi' işə salır: glimfatik sistem zərərli maddələri aradan qaldırır. Bu kəşf 2024-cü il Nobel Mükafatını qazandı.",
+      "3. Beyin ağrı hiss etmir — çünki ağrı reseptoru yoxdur. Baş ağrısı beyindən deyil, onu əhatə edən toxumalardan qaynaqlanır.",
+      "4. Müzik dinlədikdə beyin dopamin, serotonin və oksitosini eyni anda buraxır — bu 'üçlü xoşbəxtlik cocktail'i yalnız musiqi zamanı baş verir.",
+      "5. Beyindəki neyron sayı 86 milyard deyil, 170 milyard olduğu müəyyənləşdi. Bu 2025-ci ildə aparılan 3D skan araşdırması ilə sübut edildi."
+    ]
+  },
+  {
+    id: 6,
+    cat: "Viral",
+    catColor: "orange",
+    icon: "🔥",
+    title: "9 Yaşlı Uşaq Beynəlxalq Şahmat Turnirinə 3-cü Oldu",
+    desc: "Hindistanlı Aryan Kapoor böyüklər arasında yarışaraq 3-cü yer qazandı. Mütəxəssislər 'əsr fenomeni' adlandırır.",
+    date: "21 Aprel 2026",
+    views: "4.1M",
+    readTime: "4 dəq",
+    img: "https://images.unsplash.com/photo-1493612276216-ee3925520721?w=800&q=80",
+    content: [
+      "Mumbai'li 9 yaşlı Aryan Kapoor Grand Masters turnirinin yaş qrupuna baxmadan açıq bölümündə iştirak etdi. Bu turnirdə ən gənc iştirakçı idi.",
+      "Aryan ilk 4 matçı qazandı. Rəqibləri onun şahmatını gördükdə şoka düşdü — hər gedişdə 10 addım irəlini düşünür.",
+      "Magistr Vikram Nair 'Bu uşağın oyunu Kasparov-a bənzəyir' dedi. FIDE (Beynəlxalq Şahmat Federasiyası) onu gənc qrandmaster proqramına saldı.",
+      "Aryan-ın atası 'O 4 yaşından şahmat oynayır. Oyun oynamırsa, boş kağıza gedişlər çəkir' deyir. Aryan indi 2028 Olimpiadası üçün hazırlıq keçir."
+    ]
+  },
+  {
+    id: 7,
+    cat: "Qəribə",
+    catColor: "orange",
+    icon: "🎭",
+    title: "Adam 20 İldir Hər Gün Eyni Paltarda Ofisə Gedir",
+    desc: "London bankir Jon Carrey 2004-cü ildən eyni qara kostyum, ağ köynək və qırmızı qalstukla işə gedir.",
+    date: "21 Aprel 2026",
+    views: "2.8M",
+    readTime: "3 dəq",
+    img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80",
+    content: [
+      "Londonda bir maliyyə şirkətinin baş analitiki Jon Carrey həmkarları tərəfindən 'Kostyum Cən' olaraq tanınır — 20 ildir hər gün eyni formanı geyinir.",
+      "Jon-un paltar seçimi asan görünür: 47 ədəd eyni qara kostyum, 100 ağ köynək, 47 qırmızı qalstuk. Hər gün birini taxır, işdən sonra kimyəvi təmizləməyə göndərir.",
+      "'Sabah nə geyinəcəyimi düşünməyə vaxt itirmirəm. Həmin enerji ilə 3 müştəri daha qazandım' deyir Jon. Psixoloqlar bunu 'qərar yorğunluğu' minimizasiyası adlandırır.",
+      "Şirkəti dəfələrə onu kostyum siyasəti üçün fərqləndirib. Jon indi 'Minimal Seçim, Maksimal Fokus' adlı kitab yazır."
+    ]
+  },
+  {
+    id: 8,
+    cat: "Dünya",
+    catColor: "blue",
+    icon: "🌍",
+    title: "Yapay Zəka İlk Dəfə Özü Üçün Patent Aldı — Hüquqçular Şokda",
+    desc: "Bir YZ sistemi müstəqil şəkildə ixtira edib patent ərizəsi verdi. Məhkəmə patenti qəbul etdi.",
+    date: "20 Aprel 2026",
+    views: "5.7M",
+    readTime: "6 dəq",
+    img: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80",
+    content: [
+      "Amerika Patent və Ticarət Markaları Ofisi (USPTO) tarixi bir qərar verdi: bir süni zəka sistemi tərəfindən müstəqil olaraq ixtira edilmiş texnologiyaya patent verildi.",
+      "DABUS adlı YZ sistemi özü-özünə yeni bir istilik mübadilə cihazı dizayn etdi. Ofis ilk ərizəni rədd etdi, lakin ikinci müraciətdə xüsusi komissiya qəbul etdi.",
+      "Hüquqçular bu qərarın patent hüququnun əsaslarını alt-üst etdiyini söyləyir. 'İndi YZ bir mülkiyyət sahibi ola bilər mi?' sualı ortaya çıxdı.",
+      "Aİ, AB və Çin patent ofisləri rəsmi açıqlama üçün yığıncaq çağırıb. Bu kəşf intellektual mülkiyyət hüququnun yenidən yazılması deməkdir."
+    ]
+  },
+  {
+    id: 9,
+    cat: "Faktlar",
+    catColor: "",
+    icon: "💡",
+    title: "Yer Kürəsinin Yaşı Haqqında Yeni Araşdırma Şaşırtdı",
+    desc: "Yeni izotop analizləri Yerin əvvəl düşündüyümüzdən 200 milyon il daha qədim olduğunu göstərdi.",
+    date: "20 Aprel 2026",
+    views: "34K",
+    readTime: "5 dəq",
+    img: "https://images.unsplash.com/photo-1509233725247-49e657319e6b?w=800&q=80",
+    content: [
+      "Massaçusets Texnologiya İnstitutundan (MIT) bir komanda Qrenlandiyadan götürülən qaya nümunələrini analiz etdi. Nəticə elm dünyasını sarstırdı.",
+      "Rübidium-Stronsium izotop analizləri Yerin formalaşma tarixini 4.754 milyard il əvvələ aparır. Bu, mövcud elmi konsensusdan 200 milyon il daha qədimdir.",
+      "Bu fərq Günəş sisteminin formalaşma sırası haqda nəzəriyyəni dəyişir. Yupiter Yerdən daha sonra formalaşmış ola bilər.",
+      "Araşdırma Nature Geoscience jurnalında dərc edildi. NASA bu tapıntını Marsın yaşını yenidən hesablamaq üçün istifadə edəcəyini bildirib."
+    ]
+  },
+  {
+    id: 10,
+    cat: "Viral",
+    catColor: "orange",
+    icon: "🔥",
+    title: "Robot Köpək Çoban İtinin Yükünü Üstləndi, Qoyunlar Daha Çox Verim Verdi",
+    desc: "Avstraliyanın dağlıq bölgəsindəki ferma robot köpəkləri sürü idarəetməsində istifadə edərək möcüzəvi nəticələr aldı.",
+    date: "19 Aprel 2026",
+    views: "890K",
+    readTime: "4 dəq",
+    img: "https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=800&q=80",
+    content: [
+      "Cənubi Avstraliyada yerləşən Henderson fermasında çoban itlərinin yerini Boston Dynamics şirkətinin Spot robotu aldı. Nəticə hamını heyrətləndirdi.",
+      "Robot köpəklər GPS ilə dağlıq ərazilərdə qoyunları sürür, dağılmağa icazə vermir, aslanlardan qoruyur. Çobanlar indi ofisdən cihazı idarə edir.",
+      "Ən təəccüblü nəticə: qoyunların stress hormonu 30% azaldı. Alimlərin fikrincə, robotun sabit tempi heyvanları sakitləşdirir.",
+      "Yun keyfiyyəti artdı, xəstəlik halları azaldı. Çiftçi Bill Henderson 'İndi 5 ferma idarə edirəm, əvvəl 1 edirdim' dedi."
+    ]
+  },
+  {
+    id: 11,
+    cat: "Qəribə",
+    catColor: "orange",
+    icon: "🎭",
+    title: "Tokioda 110 Yaşlı Nənə Hər Gün 10 Km Piyada Gedir",
+    desc: "Dünya əhalisinin yaşlanmasının maraqlı nümunəsi Tokiodakı Yamamoto ailəsinin patriarxı gündəlik gəzintiləri ilə məşhurlaşdı.",
+    date: "19 Aprel 2026",
+    views: "1.4M",
+    readTime: "3 dəq",
+    img: "https://images.unsplash.com/photo-1545987796-200677ee1011?w=800&q=80",
+    content: [
+      "110 yaşlı Hana Yamamoto hər səhər saat 6-da qalxır, çay içir, 10 km piyada gedir. Bu vərdiş son 70 ildir davam edir.",
+      "Hana-nın şöhrəti TikTokdan başladı: nəvəsi onun gəzintisini çəkdi. Video 3 gündə 20 milyona çatdı. Jurnalistlər Tokioya axışdı.",
+      "Həkimlər onun sağlamlığını araşdırır. Qan təzyiqi normal, diqqəti iti, yaddaşı tam. 'Hər gün bir yeni şey öyrən' deyir Hana.",
+      "Yamamoto ailəsi Guinness Rekordlar Kitabına müraciət etdi. Hana isə 'Biz rekord qırmırıq, yaşayırıq' dedi."
+    ]
+  }
+];
+
+const TICKER_ITEMS = [
+  "Azərbaycanda yeni texnologiya mərkəzi açıldı",
+  "Dünya liderlərinin gizli görüşü ortaya çıxdı",
+  "Elm adamları qara dəlikdə yeni kəşf etdi",
+  "Viral video 48 saat ərzində 100M baxışa çatdı",
+  "100 yaşlı nənə ultra-marafon qaçdı",
+  "Yapay zəka ilk dəfə patent aldı",
+  "Norveç 2030-a qədər plastiksiz olmağı hədəfləyir"
+];
+
+const CATEGORIES = ["Hamısı", "Dünya", "Qəribə", "Faktlar", "Viral"];
+
+// =====================================================
+// STATE
+// =====================================================
+let currentCat = "Hamısı";
+let searchQuery = "";
+
+// =====================================================
+// INIT
+// =====================================================
+document.addEventListener("DOMContentLoaded", () => {
+  buildTicker();
+  buildCatTabs();
+  buildHero();
+  buildGrid();
+  initScrollObserver();
+});
+
+// =====================================================
+// TICKER
+// =====================================================
+function buildTicker() {
+  const track = document.getElementById("tickerTrack");
+  const doubled = [...TICKER_ITEMS, ...TICKER_ITEMS];
+  track.innerHTML = doubled.map(t => `<span class="ticker-item">${t}</span>`).join("");
+}
+
+// =====================================================
+// CATEGORY TABS
+// =====================================================
+function buildCatTabs() {
+  const wrap = document.getElementById("catTabs");
+  wrap.innerHTML = CATEGORIES.map(cat =>
+    `<button class="cat-tab ${cat === currentCat ? 'active' : ''}"
+      onclick="filterCat('${cat}')">${getCatIcon(cat)} ${cat}</button>`
+  ).join("");
+}
+
+function getCatIcon(cat) {
+  const map = { "Hamısı": "📰", "Dünya": "🌍", "Qəribə": "🎭", "Faktlar": "💡", "Viral": "🔥" };
+  return map[cat] || "";
+}
+
+// =====================================================
+// HERO
+// =====================================================
+function buildHero() {
+  const hero = NEWS[0];
+  document.getElementById("heroImg").src = hero.img;
+  document.getElementById("heroImg").alt = hero.title;
+  document.getElementById("heroBadge").textContent = hero.icon + " " + hero.cat;
+  document.getElementById("heroTitle").textContent = hero.title;
+  document.getElementById("heroDesc").textContent = hero.desc;
+  document.getElementById("heroMeta").innerHTML =
+    `<span>${hero.date}</span><span class="dot"></span><span>${hero.readTime} oxuma</span><span class="dot"></span><span>👁 ${hero.views} baxış</span>`;
+
+  const side = document.getElementById("heroSide");
+  side.innerHTML = NEWS.slice(1, 4).map(n => `
+    <div class="side-card" onclick="openArticle(${n.id})">
+      <img src="${n.img}" alt="${n.title}" loading="lazy">
+      <div class="side-card-body">
+        <div>
+          <div class="side-tag">${n.icon} ${n.cat}</div>
+          <div class="side-title">${n.title}</div>
+        </div>
+        <div class="side-date">${n.date} · 👁 ${n.views}</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+// =====================================================
+// GRID
+// =====================================================
+function buildGrid() {
+  const grid = document.getElementById("newsGrid");
+  const title = document.getElementById("newsSectionTitle");
+
+  let filtered = NEWS;
+
+  if (currentCat !== "Hamısı") {
+    filtered = NEWS.filter(n => n.cat === currentCat);
+  }
+
+  if (searchQuery.trim() !== "") {
+    const q = searchQuery.toLowerCase();
+    filtered = filtered.filter(n =>
+      n.title.toLowerCase().includes(q) ||
+      n.desc.toLowerCase().includes(q) ||
+      n.cat.toLowerCase().includes(q)
+    );
+  }
+
+  if (currentCat === "Hamısı" && searchQuery === "") {
+    title.innerHTML = `📰 Son <span>Xəbərlər</span>`;
+  } else if (searchQuery !== "") {
+    title.innerHTML = `🔍 Axtarış: <span>"${searchQuery}"</span>`;
+  } else {
+    title.innerHTML = `${getCatIcon(currentCat)} <span>${currentCat}</span> Xəbərləri`;
+  }
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div class="no-results">
+        <h3>Heç bir nəticə tapılmadı</h3>
+        <p>Başqa açar söz cəhd edin və ya kateqoriya seçin.</p>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(n => `
+    <div class="news-card" onclick="openArticle(${n.id})">
+      <div class="news-card-img-wrap">
+        <img src="${n.img}" alt="${n.title}" loading="lazy">
+        <span class="card-cat ${n.catColor}">${n.icon} ${n.cat}</span>
+      </div>
+      <div class="news-card-body">
+        <div class="card-title">${n.title}</div>
+        <div class="card-desc">${n.desc}</div>
+        <div class="card-footer">
+          <span class="card-date">📅 ${n.date}</span>
+          <button class="read-btn" onclick="event.stopPropagation();openArticle(${n.id})">
+            Daha çox oxu
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+// =====================================================
+// FILTER
+// =====================================================
+function filterCat(cat) {
+  currentCat = cat;
+  searchQuery = "";
+  document.getElementById("searchInput").value = "";
+  buildCatTabs();
+  buildGrid();
+  updateNavActive(cat);
+  document.getElementById("newsSection").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function updateNavActive(cat) {
+  document.querySelectorAll("#mainNav button").forEach(btn => btn.classList.remove("active"));
+  const map = { "Hamısı": 0, "Dünya": 1, "Qəribə": 2, "Faktlar": 3, "Viral": 4 };
+  const idx = map[cat];
+  if (idx !== undefined) {
+    const btns = document.querySelectorAll("#mainNav button");
+    if (btns[idx]) btns[idx].classList.add("active");
+  }
+}
+
+// =====================================================
+// SEARCH
+// =====================================================
+function doSearch(val) {
+  searchQuery = val;
+  currentCat = "Hamısı";
+  buildCatTabs();
+  buildGrid();
+}
+
+// ===================================================
+// MODAL
+// =====================================================
+function openArticle(id) {
+  const n = NEWS.find(x => x.id === id);
+  if (!n) return;
+
+  document.getElementById("modalImg").src = n.img;
+  document.getElementById("modalImg").alt = n.title;
+  document.getElementById("modalCat").textContent = n.icon + " " + n.cat;
+  document.getElementById("modalTitle").textContent = n.title;
+  document.getElementById("modalMeta").innerHTML =
+    `<span>📅 ${n.date}</span><span>⏱ ${n.readTime} oxuma</span><span>👁 ${n.views} baxış</span>`;
+  document.getElementById("modalContent").innerHTML =
+    n.content.map(p => `<p>${p}</p>`).join("");
+
+  document.getElementById("modalBg").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById("modalBg")) closeModalBtn();
+}
+
+function closeModalBtn() {
+  document.getElementById("modalBg").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeModalBtn();
+});
+
+// =====================================================
+// MOBILE NAV
+// =====================================================
+function openMobNav() {
+  document.getElementById("mobNavBg").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeMobNav() {
+  document.getElementById("mobNavBg").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+// =====================================================
+// SCROLL ANIMATIONS
+// =====================================================
+function initScrollObserver() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("show"); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll(".fade-up").forEach(el => obs.observe(el));
+}
+</script>
+</body>
+</html>
